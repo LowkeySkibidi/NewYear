@@ -1,153 +1,248 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year 2027</title>
+<title>Chúc Mừng Năm Mới 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  overflow: hidden;
-  background: radial-gradient(ellipse at bottom, #17264b, #050817 75%);
-  color: white;
-  font-family: Georgia, serif;
-  text-align: center;
-}
-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.content {
-  position: absolute;
-  top: 32%;
-  width: 100%;
-  padding: 20px;
-  pointer-events: none;
-}
-h1 {
-  font-size: clamp(48px, 10vw, 90px);
-  color: #ffe7a3;
-  text-shadow: 0 0 25px #ffb347;
-  margin: 0;
-}
-p {
-  font-size: 19px;
-  color: #e8e5ff;
-  margin-top: 15px;
-}
-button {
-  position: absolute;
-  top: 68%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 14px 30px;
-  border: 1px solid #ffe7a3;
-  border-radius: 30px;
-  background: #20294d;
-  color: #ffe7a3;
-  font-size: 17px;
-  cursor: pointer;
-  z-index: 2;
-}
-button:hover { background: #384773; }
-#wish {
-  position: absolute;
-  top: 78%;
-  width: 100%;
-  padding: 0 20px;
-  color: #ffe9bd;
-  font-size: 18px;
-  opacity: 0;
-  transition: opacity 2s;
-  pointer-events: none;
-}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #070720; }
+  body { font-family: 'VT323', monospace; color: #fff; }
+
+  /* Nền: bầu trời, thành phố, pháo hoa */
+  #nen {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    image-rendering: pixelated;
+  }
+
+  .noi-dung {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "trai giua phai";
+    align-items: center;
+    justify-items: center;
+    align-content: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .giua { grid-area: giua; text-align: center; }
+
+  .tieu-de {
+    font-size: clamp(24px, 4vw, 48px);
+    color: #7ff6ff;
+    text-shadow: 3px 3px 0 #1b2a7a;
+    letter-spacing: 2px;
+  }
+
+  #so-nam {
+    display: block;
+    width: min(56vw, 620px);
+    margin: 12px auto;
+    image-rendering: pixelated;
+    animation: nhun 1.2s steps(4) infinite alternate;
+    filter: drop-shadow(0 0 18px rgba(255, 190, 40, .65));
+  }
+  @keyframes nhun { to { transform: translateY(-10px); } }
+
+  .loi-chuc {
+    display: inline-block;
+    max-width: min(92vw, 720px);
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.25;
+    padding: 12px 20px;
+    background: rgba(10, 10, 45, .82);
+    border: 4px solid #ffd23f;
+    box-shadow: 0 0 0 4px #070720, 0 0 0 8px #ff4f8b;
+  }
+
+  /* 2 ảnh 2 bên: đổi số 140px nếu muốn ảnh to/nhỏ hơn */
+  .anh {
+    width: clamp(80px, 13vw, 140px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 4px #ff4f8b, 8px 8px 0 4px rgba(0, 0, 0, .5);
+    animation: nhun 1s steps(3) infinite alternate;
+  }
+  .anh.trai { grid-area: trai; justify-self: end; }
+  .anh.phai { grid-area: phai; justify-self: start; animation-delay: .5s; }
+
+  /* Màn hình dọc (điện thoại): 2 ảnh nằm dưới lời chúc */
+  @media (max-width: 700px) {
+    .noi-dung {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "giua giua" "trai phai";
+      row-gap: 28px;
+    }
+    #so-nam { width: 88vw; }
+  }
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
 
-<div class="content">
-  <h1>2027</h1>
-  <p>✨ Happy New Year ✨</p>
-</div>
+<canvas id="nen"></canvas>
 
-<button id="launch">🎆 Bắn pháo hoa!</button>
-<div id="wish">
-  May your 2027 be filled with happiness,<br>
-  beautiful memories and countless little miracles. ❤️
-  <br><br>
-  Chúc một năm mới thật rực rỡ!
-</div>
+<main class="noi-dung">
+  <img class="anh trai" referrerpolicy="no-referrer" alt="Ảnh bên trái"
+       src="https://i.pinimg.com/736x/96/33/90/9633907dc43c4be4e2498a4697211a15.jpg">
+
+  <section class="giua">
+    <h1 class="tieu-de">CHÚC MỪNG NĂM MỚI</h1>
+    <canvas id="so-nam" aria-label="2027"></canvas>
+
+    <!-- ============================================= -->
+    <!--   ✏️ SỬA LỜI CHÚC Ở ĐÂY (xuống dòng: <br>)    -->
+    <p class="loi-chuc">
+      Chúc bạn năm mới vui vẻ,<br>
+      mạnh khỏe, vạn sự như ý!
+    </p>
+    <!-- ============================================= -->
+  </section>
+
+  <img class="anh phai" referrerpolicy="no-referrer" alt="Ảnh bên phải"
+       src="https://i.pinimg.com/736x/fb/58/1e/fb581e0d6f0d98473aa401c0f2bfdd10.jpg">
+</main>
 
 <script>
-const canvas = document.getElementById("sky");
-const ctx = canvas.getContext("2d");
-let w, h, particles = [], rockets = [];
+/* ===== SỐ 2027 KIỂU PIXEL ===== */
+const CHU_SO = {
+  '2': ['11110','00011','00011','01110','11000','11000','11111'],
+  '0': ['01110','11011','11011','11011','11011','11011','01110'],
+  '7': ['11111','00011','00110','00110','01100','01100','01100']
+};
+const soNam = document.getElementById('so-nam');
+const s = soNam.getContext('2d');
+const K = 4;                                 // mỗi ô số = 4x4 điểm, viền dày 1 điểm
+soNam.width = 23 * K + 2; soNam.height = 7 * K + 2;
 
-function resize() {
-  w = canvas.width = innerWidth;
-  h = canvas.height = innerHeight;
+function oSang(ve) {
+  [...'2027'].forEach((so, i) =>
+    CHU_SO[so].forEach((hang, y) =>
+      [...hang].forEach((o, x) => { if (o === '1') ve(1 + (i * 6 + x) * K, 1 + y * K, y); })));
 }
-resize();
-addEventListener("resize", resize);
+const MAU_SO = ['#fff7c2','#ffe566','#ffd23f','#ffb627','#ff9326','#ff6b35','#ff4f5e'];
+s.fillStyle = '#7a1456';
+oSang((x, y) => s.fillRect(x - 1, y - 1, K + 2, K + 2));              // viền
+oSang((x, y, hang) => { s.fillStyle = MAU_SO[hang]; s.fillRect(x, y, K, K); });
 
-function explode(x, y) {
-  const colors = ["#ffdc73","#ff668c","#75d9ff",
-                  "#b99aff","#ffffff","#8cffc1"];
-  const color = colors[Math.floor(Math.random()*colors.length)];
-  for(let i=0;i<100;i++){
-    const angle = Math.random()*Math.PI*2;
-    const speed = Math.random()*5+1;
-    particles.push({
-      x,y,
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed,
-      life:1,
-      color,
-      size:Math.random()*2.5+1
-    });
+/* ===== NỀN THÀNH PHỐ + PHÁO HOA ===== */
+const nen = document.getElementById('nen');
+const g = nen.getContext('2d');
+const O = 4;                                  // độ lớn 1 "pixel"
+let W, H, sao = [], nha = [], phao = [], hat = [];
+const MAU = ['#ff4f8b','#ffd23f','#3df5ff','#7dff6a','#c77dff','#ff8a3d','#ffffff'];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const chon = m => m[Math.floor(Math.random() * m.length)];
+
+function taoCanh() {
+  W = nen.width = Math.ceil(innerWidth / O);
+  H = nen.height = Math.ceil(innerHeight / O);
+  sao = Array.from({ length: Math.floor(W * H / 300) },
+    () => ({ x: rnd(0, W) | 0, y: rnd(0, H * .7) | 0, p: rnd(0, 7) }));
+  nha = [taoDayNha('#1c1c52', .22, .42), taoDayNha('#0d0d2b', .10, .28)];
+  phao = []; hat = [];
+}
+
+function taoDayNha(mau, thapNhat, caoNhat) {
+  const day = [];
+  for (let x = 0; x < W; ) {
+    const r = rnd(12, 26) | 0, c = rnd(H * thapNhat, H * caoNhat) | 0, cuaSo = [];
+    for (let cy = H - c + 4; cy < H - 3; cy += 5)
+      for (let cx = x + 3; cx < x + r - 3; cx += 4)
+        if (Math.random() < .45) cuaSo.push({ x: cx, y: cy });
+    day.push({ x, r, c, mau, cuaSo, angTen: Math.random() < .35 });
+    x += r + 1;
+  }
+  return day;
+}
+
+function cham(x, y, mau, co = 1) {
+  g.fillStyle = mau;
+  g.fillRect(x | 0, y | 0, co, co);
+}
+
+function banPhao() {
+  phao.push({ x: rnd(W * .08, W * .92), y: H, dich: rnd(H * .08, H * .5),
+              v: rnd(1.6, 2.4), mau: chon(MAU) });
+}
+
+function no(p) {
+  const soHat = 70, mau2 = chon(MAU);
+  for (let i = 0; i < soHat; i++) {
+    const goc = Math.PI * 2 * i / soHat, luc = i % 2 ? rnd(.9, 1.2) : rnd(.4, .7);
+    hat.push({ x: p.x, y: p.y, vx: Math.cos(goc) * luc, vy: Math.sin(goc) * luc,
+               song: rnd(40, 70), mau: i % 2 ? p.mau : mau2 });
   }
 }
 
-function launch() {
-  const x = Math.random()*w*0.8+w*0.1;
-  const y = Math.random()*h*0.35+h*0.1;
-  explode(x,y);
+function veCanh(t) {
+  const troi = ['#070720','#0b0b2e','#12103d','#1d1450','#2e1a5e'];
+  troi.forEach((m, i) => { g.fillStyle = m; g.fillRect(0, H * i / 5 | 0, W, H / 5 + 2); });
+
+  sao.forEach(d => { if (Math.sin(t / 400 + d.p) > -.5) cham(d.x, d.y, '#cfd6ff'); });
+
+  // mặt trăng khuyết
+  for (let y = -7; y <= 7; y++)
+    for (let x = -7; x <= 7; x++)
+      if (x * x + y * y <= 49 && (x - 4) ** 2 + (y + 2) ** 2 > 40)
+        cham(W * .88 + x, H * .12 + y, '#fff3b0');
 }
 
-function animate() {
-  ctx.fillStyle = "rgba(5,8,23,0.18)";
-  ctx.fillRect(0,0,w,h);
+function veThanhPho() {
+  nha.forEach(day => day.forEach(n => {
+    g.fillStyle = n.mau;
+    g.fillRect(n.x, H - n.c, n.r, n.c);
+    if (n.angTen) g.fillRect(n.x + (n.r >> 1), H - n.c - 6, 1, 6);
+    n.cuaSo.forEach(c => {
+      if (Math.random() < .0005) c.tat = !c.tat;       // cửa sổ bật/tắt
+      if (!c.tat) { g.fillStyle = '#ffd86b'; g.fillRect(c.x, c.y, 2, 2); }
+    });
+  }));
+}
 
-  particles.forEach((p,i)=>{
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.035;
-    p.life -= 0.012;
-    ctx.globalAlpha = Math.max(0,p.life);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-    ctx.fill();
-    if(p.life<=0) particles.splice(i,1);
+let cho = 0, truoc = 0;
+function vong(t) {
+  requestAnimationFrame(vong);
+  if (t - truoc < 30) return;                          // ~30 khung hình/giây
+  truoc = t;
+
+  veCanh(t);
+
+  if (--cho <= 0) {                                    // bắn liên tục
+    banPhao();
+    if (Math.random() < .3) banPhao();
+    cho = rnd(8, 20);                                  // số nhỏ hơn = bắn dày hơn
+  }
+
+  phao = phao.filter(p => {
+    p.y -= p.v;
+    cham(p.x, p.y, '#fff', 2);
+    cham(p.x, p.y + 3, p.mau);
+    cham(p.x, p.y + 6, p.mau);
+    if (p.y <= p.dich) { no(p); return false; }
+    return true;
   });
 
-  ctx.globalAlpha=1;
-  requestAnimationFrame(animate);
+  hat = hat.filter(h => {
+    h.x += h.vx; h.y += h.vy;
+    h.vx *= .97; h.vy = h.vy * .97 + .025;
+    g.globalAlpha = Math.max(0, Math.min(1, h.song / 30));
+    cham(h.x, h.y, h.mau, h.song > 30 ? 2 : 1);
+    g.globalAlpha = 1;
+    return --h.song > 0;
+  });
+
+  veThanhPho();
 }
-animate();
 
-document.getElementById("launch").onclick=()=>{
-  for(let i=0;i<5;i++) setTimeout(launch,i*250);
-  document.getElementById("wish").style.opacity=1;
-};
-
-// Pháo hoa tự động
-setInterval(launch,1800);
+addEventListener('resize', taoCanh);
+taoCanh();
+requestAnimationFrame(vong);
 </script>
 </body>
 </html>
