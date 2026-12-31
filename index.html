@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chúc Mừng Năm Mới 2027</title>
+<title>Mèo Ngắm Pháo Hoa 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; background: #070720; }
   body { font-family: 'VT323', monospace; color: #fff; }
 
-  /* Nền: bầu trời, thành phố, pháo hoa */
+  /* Nền: bầu trời, thành phố, pháo hoa, đồi và mèo */
   #nen {
     position: fixed; inset: 0;
     width: 100%; height: 100%;
@@ -27,7 +27,7 @@
     justify-items: center;
     align-content: center;
     gap: 16px;
-    padding: 16px;
+    padding: 12px 16px 24vh;     /* chừa chỗ phía dưới cho đồi mèo */
   }
 
   .giua { grid-area: giua; text-align: center; }
@@ -41,7 +41,7 @@
 
   #so-nam {
     display: block;
-    width: min(56vw, 620px);
+    width: min(56vw, 560px, 62vh);
     margin: 12px auto;
     image-rendering: pixelated;
     animation: nhun 1.2s steps(4) infinite alternate;
@@ -77,9 +77,9 @@
     .noi-dung {
       grid-template-columns: 1fr 1fr;
       grid-template-areas: "giua giua" "trai phai";
-      row-gap: 28px;
+      row-gap: 24px;
     }
-    #so-nam { width: 88vw; }
+    #so-nam { width: min(84vw, 40vh); }
   }
 </style>
 </head>
@@ -98,10 +98,8 @@
     <!-- ============================================= -->
     <!--   ✏️ SỬA LỜI CHÚC Ở ĐÂY (xuống dòng: <br>)    -->
     <p class="loi-chuc">
-      Chúc chị Nguyễn Hồng Gia Như,<br>
-      luôn luôn vui vẻ, lạc quan.<br>
-      Và chắn chắn sẽ đạt được những<br>
-      nguyện vọng, mục tiêu sắp tới:3
+      Chúc bạn năm mới vui vẻ,<br>
+      mạnh khỏe, vạn sự như ý!
     </p>
     <!-- ============================================= -->
   </section>
@@ -146,7 +144,7 @@ function taoCanh() {
   H = nen.height = Math.ceil(innerHeight / O);
   sao = Array.from({ length: Math.floor(W * H / 300) },
     () => ({ x: rnd(0, W) | 0, y: rnd(0, H * .7) | 0, p: rnd(0, 7) }));
-  nha = [taoDayNha('#1c1c52', .22, .42), taoDayNha('#0d0d2b', .10, .28)];
+  nha = [taoDayNha('#242463', .20, .36), taoDayNha('#14143d', .12, .26)];
   phao = []; hat = [];
 }
 
@@ -169,7 +167,7 @@ function cham(x, y, mau, co = 1) {
 }
 
 function banPhao() {
-  phao.push({ x: rnd(W * .08, W * .92), y: H, dich: rnd(H * .08, H * .5),
+  phao.push({ x: rnd(W * .08, W * .92), y: H, dich: rnd(H * .08, H * .52),
               v: rnd(1.6, 2.4), mau: chon(MAU) });
 }
 
@@ -193,6 +191,71 @@ function veCanh(t) {
     for (let x = -7; x <= 7; x++)
       if (x * x + y * y <= 49 && (x - 4) ** 2 + (y + 2) ** 2 > 40)
         cham(W * .88 + x, H * .12 + y, '#fff3b0');
+}
+
+/* ===== NGỌN ĐỒI + NHỮNG CHÚ MÈO (nhìn từ sau lưng) =====
+   x: vị trí ngang (0 = trái, 1 = phải), co: độ to, long: màu lông,
+   dom: màu đốm (null = không có), no: màu nơ cổ                      */
+const MEO = [
+  { x: .17, co: .85, long: '#e8913a', dom: '#b9621d', no: '#3df5ff' },  // mèo cam
+  { x: .34, co: .95, long: '#17151f', dom: null,      no: '#ff4f8b' },  // mèo đen
+  { x: .52, co: .7,  long: '#f2eee6', dom: '#e8913a', no: '#7dff6a' },  // mèo con tam thể
+  { x: .68, co: 1,   long: '#8d8fa3', dom: '#5d5f75', no: '#ffd23f' },  // mèo xám
+  { x: .84, co: .9,  long: '#f2eee6', dom: null,      no: '#c77dff' }   // mèo trắng
+];
+
+const dinhDoi = x => H * .87 - Math.sin(Math.PI * x / W) * H * .05 + Math.sin(x / 11) * 1.2;
+
+function veDoi() {
+  for (let x = 0; x < W; x++) {
+    const y = dinhDoi(x) | 0;
+    g.fillStyle = '#0c2420'; g.fillRect(x, y, 1, H - y);
+    g.fillStyle = '#3f8f6a'; g.fillRect(x, y, 1, 1);               // viền cỏ sáng
+    if (x % 7 === 0) g.fillRect(x, y - 2, 1, 2);                  // ngọn cỏ
+  }
+}
+
+function veMeo(m, i, t) {
+  const k = m.co * Math.min(1, W / 210);          // màn hình hẹp thì mèo nhỏ lại
+  const cx = Math.round(W * m.x), day = Math.round(dinhDoi(cx)) + 3;
+  const elip = (x, y, a, b) => (x / a) ** 2 + (y / b) ** 2 <= 1;
+
+  // hình dáng: thân quả lê + đầu tròn + 2 tai nhọn (y tính từ mặt đất lên)
+  const trong = (x, y) => {
+    const u = x / k, v = y / k;
+    const than = elip(u, v - 9, 11, 11) || elip(u, v - 17, 7.5, 8);
+    const dau = elip(u, v - 27, 9, 7.5);
+    const tai = v >= 31 && v <= 39 && Math.abs(Math.abs(u) - 5.5) <= (39 - v) * .45;
+    return than || dau || tai;
+  };
+
+  // đuôi ve vẩy
+  const huong = i % 2 ? -1 : 1;
+  for (let j = 0; j <= 30; j++) {
+    const p = j / 30;
+    const dx = huong * (8 + p * 14) * k;
+    const dy = (2 + p * p * 12 + Math.sin(t / 450 + i * 2 + p * 3) * 3 * p) * k;
+    const r = Math.max(2, Math.round(3.4 * k));
+    g.fillStyle = m.dom && p > .7 ? m.dom : m.long;
+    g.fillRect(Math.round(cx + dx - r / 2), Math.round(day - dy - r / 2), r, r);
+  }
+
+  const R = Math.ceil(13 * k), C = Math.ceil(40 * k);
+  for (let y = 0; y <= C; y++)
+    for (let x = -R; x <= R; x++) {
+      if (!trong(x, y)) continue;
+      let mau = m.long;
+      const u = x / k, v = y / k;
+      if (m.dom && (elip(u + 4, v - 12, 4, 5) || elip(u - 5, v - 6, 3.5, 3) || elip(u - 3, v - 30, 4, 4)))
+        mau = m.dom;
+      if (!trong(x, y + 1) || !trong(x - 1, y) || !trong(x + 1, y)) mau = '#ffc98a';  // ánh sáng pháo hoa viền lưng
+      cham(cx + x, day - y, mau);
+    }
+
+  // vòng cổ + chuông
+  g.fillStyle = m.no;
+  g.fillRect(Math.round(cx - 6 * k), Math.round(day - 21 * k), Math.round(12 * k), 2);
+  cham(cx - 1, day - 20 * k + 1, '#ffe566', 2);
 }
 
 function veThanhPho() {
@@ -240,6 +303,8 @@ function vong(t) {
   });
 
   veThanhPho();
+  veDoi();
+  MEO.forEach((m, i) => veMeo(m, i, t));
 }
 
 addEventListener('resize', taoCanh);
